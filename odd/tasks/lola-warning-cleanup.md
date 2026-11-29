@@ -12,8 +12,8 @@ Scope: startup warning cleanup followed by the requested desktop `chained-pr` wa
 - T2 — S1 — Verify Pi startup, configuration JSON, and CodeGraph reachability; commit: 625fe59.
 - T3 — S2 — Remove the unmatched desktop/Gentle Shell `chained-pr` profile entry without changing desktop voice `chained`; commit: 625fe59.
 - T4 — S2 — Verify both warning fixes and report any remaining warnings; commit: 625fe59.
-- T5 — S3 — Remove remaining Node 26 and jsdom test-environment warnings from the desktop test setup without changing runtime behavior; commit: 625fe59.
-- T6 — S3 — Run final warning-free verification and preserve unrelated dirty changes; commit: 625fe59.
+- T5 — S3 — Remove remaining Node 26 and jsdom test-environment warnings from the desktop test setup without changing runtime behavior; commit: 625fe59, a437ce0.
+- T6 — S3 — Run final warning-free verification and preserve unrelated dirty changes; commit: 625fe59, a437ce0.
 
 ## Log
 - L1 — arregla los warnings, ojo que codegraph se usa mucho
