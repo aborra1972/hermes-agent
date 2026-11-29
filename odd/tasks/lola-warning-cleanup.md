@@ -12,8 +12,8 @@ Scope: startup warning cleanup followed by the requested desktop `chained-pr` wa
 - T2 — S1 — Verify Pi startup, configuration JSON, and CodeGraph reachability; commit: 625fe59.
 - T3 — S2 — Remove the unmatched desktop/Gentle Shell `chained-pr` profile entry without changing desktop voice `chained`; commit: 625fe59.
 - T4 — S2 — Verify both warning fixes and report any remaining warnings; commit: 625fe59.
-- T5 — S3 — Remove remaining Node 26 and jsdom test-environment warnings from the desktop test setup without changing runtime behavior; commit: 625fe59, a437ce0.
-- T6 — S3 — Run final warning-free verification and preserve unrelated dirty changes; commit: 625fe59, a437ce0.
+- T5 — S3 — Remove remaining Node 26 and jsdom test-environment warnings from the desktop test setup without changing runtime behavior; commit: 625fe59, a437ce0, ed12a2d.
+- T6 — S3 — Run final warning-free verification and preserve unrelated dirty changes; commit: 625fe59, a437ce0, ed12a2d.
 
 ## Log
 - L1 — arregla los warnings, ojo que codegraph se usa mucho
@@ -33,3 +33,4 @@ Scope: startup warning cleanup followed by the requested desktop `chained-pr` wa
 - L15 — The human authorized committing and pushing all current changes. They belong to the canonical Lola checkout; commit `625fe59` was created on `chore/lola-pending` using the authenticated GitHub identity, with unrelated current changes included as requested.
 - L16 — A Node 26 `DEP0190` warning remained during filtered pnpm installs because the root `prepare` script passed `shell: true` to `spawnSync` for a fixed executable and argv. Removing that option preserved hook installation and made the install warning-free.
 - L17 — The PR review was narrowed to Linux scope. The global test-environment browser shims and loosened timeout/timer assertions were removed or restored, and the patched `minimatch` override was scoped so `glob@7.2.3` retains `minimatch@3.1.5` while modern consumers keep `minimatch@11.0.1`.
+- L18 — Final review found the cron test still accepted any non-empty relative-time suffix. The assertion now compares against the locale-aware `Intl.RelativeTimeFormat` result for seven hours past and future; the focused cron suite passed 10/10.
