@@ -158,7 +158,9 @@ describe('the row is reachable', () => {
     // The card and the inspector make the same call: the stored slot sitting
     // hours in the past is the only visible trace of a scheduler that stopped
     // ticking, so it must not be promised as an upcoming run.
-    expect(screen.getByText(/^Overdue since:.*ago$/)).toBeTruthy()
+    const overdueText = screen.getByText(/^Overdue since:/)
+    const relativeFormatter = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto', style: 'short' })
+    expect(overdueText.textContent).toContain(relativeFormatter.format(-7, 'hour'))
     expect(screen.queryByText(/^Next:/)).toBeNull()
     expect(valueOf(routineDetailRows(overdue), 'Overdue since')).toBeTruthy()
     expect(valueOf(routineDetailRows(overdue), 'Next run')).toBeUndefined()
@@ -166,7 +168,8 @@ describe('the row is reachable', () => {
     cleanup()
     render(<RoutineRow job={upcoming} onOpen={() => undefined} owner={{ name: 'notetaker' }} />)
 
-    expect(screen.getByText(/^Next: in /)).toBeTruthy()
+    const upcomingText = screen.getByText(/^Next:/)
+    expect(upcomingText.textContent).toContain(relativeFormatter.format(7, 'hour'))
     expect(valueOf(routineDetailRows(upcoming), 'Next run')).toBeTruthy()
     expect(valueOf(routineDetailRows({ ...overdue, enabled: false, state: 'paused' }), 'Overdue since')).toBeUndefined()
   })

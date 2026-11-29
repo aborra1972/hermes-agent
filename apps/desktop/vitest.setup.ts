@@ -14,11 +14,20 @@ globalThis.ResizeObserver ??= InertResizeObserver as unknown as typeof ResizeObs
 // Node 26 defines its own `localStorage` accessor on the global object, which
 // returns `undefined` unless the process was started with --localstorage-file
 // (it warns: "localStorage is not available because --localstorage-file was
-// not provided"). In the jsdom environment `globalThis` IS the window, so that
-// accessor shadows jsdom's Storage and every `localStorage.getItem(...)` in a
-// test throws "Cannot read properties of undefined". Install a real in-memory
-// Storage when the global resolves to nothing, before any test module reads it.
-if (typeof (globalThis as any).localStorage === 'undefined') {
+// not provided"). Inspect the descriptor instead of reading that accessor: the
+// read itself emits the warning before the fallback can be installed. In the
+// jsdom environment, preserve its Storage accessor when `window` is distinct;
+// when Vitest exposes the Node global as `window`, install the in-memory
+// fallback before any test module reads it.
+const windowObject = (globalThis as any).window
+const localStorageDescriptor = Object.getOwnPropertyDescriptor(windowObject ?? globalThis, 'localStorage')
+const hasUsableLocalStorage = Boolean(
+  localStorageDescriptor &&
+    ('value' in localStorageDescriptor
+      ? localStorageDescriptor.value !== undefined
+      : windowObject && windowObject !== globalThis)
+)
+if (!hasUsableLocalStorage) {
   const store = new Map<string, string>()
 
   const storage: Storage = {

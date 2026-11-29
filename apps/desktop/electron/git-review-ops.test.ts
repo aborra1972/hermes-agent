@@ -181,7 +181,10 @@ test.skipIf(process.platform === 'win32')(
       // ls-remote fails (the fake transport exits 1); what matters is that git
       // ran the configured ssh command, and that the inherited GIT_DIR did not
       // point it away from the repository.
-      await assert.rejects(gitFor(dir, 'git').raw(['ls-remote', 'origin']), /Could not read from remote repository/)
+      await assert.rejects(
+        gitFor(dir, 'git').raw(['ls-remote', 'origin']),
+        /Could not read from remote repository|No se pudo leer del repositorio remoto/
+      )
       assert.ok(fs.existsSync(marker), 'GIT_SSH_COMMAND did not reach git')
     } finally {
       vi.unstubAllEnvs()
@@ -230,7 +233,7 @@ test.skipIf(process.platform === 'win32')(
 
       await assert.rejects(
         gitForWithHostTuple(dir, 'git').raw(['ls-remote', 'origin']),
-        /Could not read from remote repository/
+        /Could not read from remote repository|No se pudo leer del repositorio remoto/
       )
       assert.ok(fs.existsSync(marker), 'GIT_SSH_COMMAND did not reach git through the host tuple')
     } finally {
