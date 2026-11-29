@@ -301,10 +301,13 @@ describe('watchDeadSessionPrune', () => {
       $sessions.set([row('a')])
       vi.advanceTimersByTime(1_000)
       $sessions.set([row('a'), row('b')])
+      expect(vi.getTimerCount()).toBe(1)
+
       vi.advanceTimersByTime(1_000)
       await vi.runOnlyPendingTimersAsync()
 
       expect($pinnedSessionIds.get()).toEqual([])
+      expect(vi.getTimerCount()).toBe(0)
     } finally {
       unsubscribe()
       vi.useRealTimers()

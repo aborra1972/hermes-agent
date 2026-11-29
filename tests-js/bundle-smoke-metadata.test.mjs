@@ -109,10 +109,7 @@ test('channel smoke binds the complete admitted request, not a commit-build iden
       expect(run('identity').status).not.toBe(0)
     }
   } finally { fs.rmSync(temp, { recursive: true, force: true }) }
-// The smoke matrix launches the metadata CLI repeatedly; under the full 45-file
-// suite, Node 26 and pnpm's isolated workspace runners can exceed the old limit
-// even though the isolated test completes quickly.
-}, 120_000)
+}, 15_000)
 
 test('workspace admission rejects reuse and symlink escapes before creating anything outside runner temp', () => {
   const temp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-paths-')))

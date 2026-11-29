@@ -48,37 +48,6 @@ if (!hasUsableLocalStorage) {
   }
 }
 
-// jsdom logs noisy "Not implemented" messages for browser APIs that have a
-// defined, useful fallback in unit tests. Keep their browser-facing return
-// shapes while avoiding console noise; tests that need stronger behavior can
-// still replace these methods with `vi.spyOn`.
-if (typeof HTMLCanvasElement !== 'undefined') {
-  Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
-    configurable: true,
-    writable: true,
-    value: () => null
-  })
-}
-if (typeof window !== 'undefined') {
-  Object.defineProperty(window, 'open', {
-    configurable: true,
-    writable: true,
-    value: () => null
-  })
-  Object.defineProperty(window, 'scrollTo', {
-    configurable: true,
-    writable: true,
-    value: () => undefined
-  })
-}
-if (typeof HTMLMediaElement !== 'undefined') {
-  Object.defineProperty(HTMLMediaElement.prototype, 'play', {
-    configurable: true,
-    writable: true,
-    value: () => Promise.resolve()
-  })
-}
-
 // jsdom has no layout or intersection delivery. Tests of observer behavior
 // supply their own callbacks; ordinary component tests only need the lifecycle.
 globalThis.IntersectionObserver = class {
